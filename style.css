@@ -1,0 +1,123 @@
+:root {
+    --pink: #ff007f;
+    --purple: #9d00ff;
+    --yellow: #f9ff00;
+}
+
+body, html {
+    margin: 0; padding: 0;
+    width: 100%; min-height: 100vh;
+    font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Background Animasi Full */
+.animated-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0ae, #a1c4fd, #ffccf9);
+    background-size: 400% 400%;
+    animation: gradientMove 8s ease infinite;
+    z-index: -2;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.main-content {
+    position: relative; z-index: 10;
+    padding: 20px; text-align: center;
+}
+
+.glitch-text {
+    font-size: 3rem;
+    color: white;
+    text-shadow: 4px 4px var(--pink), -4px -4px var(--purple);
+    animation: shake 0.5s infinite;
+}
+
+.badge {
+    background: var(--yellow);
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+    transform: rotate(-5deg);
+    box-shadow: 5px 5px 0px black;
+    margin-bottom: 10px;
+}
+
+.video-frame {
+    border: 10px solid white;
+    border-radius: 25px;
+    max-width: 320px;
+    margin: 30px auto;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(255, 105, 180, 0.8);
+    animation: bounce 2s infinite;
+}
+
+video { width: 100%; display: block; }
+
+.riz-container {
+    background: rgba(255, 255, 255, 0.9);
+    border: 4px solid var(--purple);
+    border-radius: 30px;
+    padding: 25px;
+    max-width: 500px;
+    margin: 40px auto;
+    box-shadow: 15px 15px 0px var(--pink);
+}
+
+.rizz-card {
+    background: #fff;
+    margin-bottom: 12px;
+    padding: 15px;
+    border-radius: 15px;
+    font-weight: bold;
+    color: #444;
+    border-left: 5px solid var(--pink);
+    transform: rotate(calc(Math.random() * 2deg));
+}
+
+.mega-button {
+    background: var(--pink);
+    color: white;
+    border: none;
+    padding: 20px 40px;
+    font-size: 1.5rem;
+    border-radius: 100px;
+    cursor: pointer;
+    box-shadow: 0 10px 0px #b00058;
+    font-weight: bold;
+}
+
+.mega-button:active { transform: translateY(5px); box-shadow: 0 5px 0px #b00058; }
+
+/* Floating Elements */
+.floating {
+    position: fixed;
+    pointer-events: none;
+    z-index: 5;
+    animation: flyUp var(--d) linear infinite;
+}
+
+@keyframes flyUp {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-20vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px); }
+    50% { transform: translate(-1px, -2px); }
+    100% { transform: translate(1px, 1px); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+}
